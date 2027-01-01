@@ -21,7 +21,7 @@ sp=[s for b in page.get_text('rawdict')['blocks'] for l in b.get('lines',[]) for
 def right_of(lab): return sorted([s for s in sp if abs(s['origin'][1]-lab['origin'][1])<.5 and s['bbox'][0]>lab['bbox'][2]],key=lambda s:s['bbox'][0])[:3]
 cr,_,pr=right_of(next(s for s in sp if text(s).endswith('จุฬาภรณ์')))
 note=next(s for s in sp if OLD in text(s)); todo=[]
-for label,cur in (('ปะทาวบน',Decimal('22.140')),('ปะทาวล่าง',Decimal('13.771'))):
+for label,cur in (('ปะทาวบน',Decimal(sys.argv[4])),('ปะทาวล่าง',Decimal(sys.argv[5]))):
     lab=next(s for s in sp if text(s).endswith(label) and s['bbox'][1]<note['bbox'][1]-5); a,b,c=right_of(lab)
     assert text(a)==text(c)=='-'; todo.append((a,c,lab['origin'][1],f"{q2(cur)}",f"{q2(cur/Decimal(text(b))*100)}%"))
 nx=note['chars'][text(note).index(OLD)]['bbox'][0]
